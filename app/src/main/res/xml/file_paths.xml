@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the generated-document cache is shareable; nothing else in the app's storage is exposed. -->
+<paths>
+    <cache-path name="documents" path="documents/" />
+</paths>
