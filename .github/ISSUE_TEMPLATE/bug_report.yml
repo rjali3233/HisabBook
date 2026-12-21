@@ -1,0 +1,46 @@
+name: Bug report
+description: Report something that does not work correctly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove all real customer names, phone numbers and financial data before submitting."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ...\n2. Tap ...\n3. See ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options: [English, Urdu]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (with private data removed)

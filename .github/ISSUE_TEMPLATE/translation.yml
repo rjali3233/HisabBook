@@ -1,0 +1,24 @@
+name: Urdu translation or RTL issue
+description: Report wording, layout or text shaping problems
+title: "[Urdu]: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Screen or document
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text or layout problem
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested correction
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
