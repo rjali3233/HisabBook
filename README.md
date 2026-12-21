@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 # 📒 HisabBook
@@ -206,3 +207,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Never 
 HisabBook is released under the [MIT License](LICENSE). You may use, copy, modify, distribute, sublicense and sell it, including commercially, provided the copyright and permission notice stay in copies or substantial portions of the software. It comes **without warranty**, and the authors are not liable for damages, including incorrect or lost business records.
 
 Bundled third-party material keeps its own license. See the [Inter font license](app/src/main/assets/fonts/INTER_LICENSE.txt).
+=======
+# HisabBook
+Offline Urdu &amp; English business ledger and credit management app for Android.
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git

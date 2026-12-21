@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.hisabbook.app.ui.i18n.isolateLtr
 import com.hisabbook.app.ui.theme.HisabText
 import com.hisabbook.app.ui.theme.HisabTheme
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.PathEffect
 
 /** One bar. [value] is a non-negative amount in minor units (or any consistent unit). */
@@ -69,6 +70,81 @@ fun TrendBarChart(
             drawLine(
                 c.border.copy(alpha = 0.5f), Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f),
                 strokeWidth = 1.dp.toPx(), pathEffect = dash
+=======
+<<<<<<< HEAD
+import androidx.compose.ui.graphics.PathEffect
+
+/** One bar. [value] is a non-negative amount in minor units (or any consistent unit). */
+data class BarDatum(val label: String, val value: Long)
+
+/**
+ * Vertical bar chart drawn on a Canvas in the app palette. Only real values are drawn; a zero value is a short
+ * baseline tick, never an invented bar. The first, middle and last labels sit under the chart so they stay
+ * readable on small screens; [maxLabel] names the top of the scale. The whole chart has one text description for
+ * screen readers.
+ */
+@Composable
+fun TrendBarChart(
+    data: List<BarDatum>,
+    barColor: Color,
+    maxLabel: String,
+    description: String,
+    modifier: Modifier = Modifier
+) {
+    val c = HisabTheme.colors
+    val max = (data.maxOfOrNull { it.value } ?: 0L).coerceAtLeast(1L)
+    Column(modifier.fillMaxWidth().semantics { contentDescription = description }) {
+        Text(maxLabel.isolateLtr(), style = HisabText.metadata, color = c.textSecondary, maxLines = 1)
+        Canvas(Modifier.fillMaxWidth().height(140.dp).padding(top = 6.dp)) {
+            val n = data.size.coerceAtLeast(1)
+            val gap = if (n > 40) 1.dp.toPx() else 3.dp.toPx()
+            val barWidth = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1f)
+            val corner = CornerRadius(minOf(barWidth / 2f, 6.dp.toPx()))
+            // Solid baseline; dashed guides at the top of the scale (the value named by [maxLabel]) and halfway.
+            val dash = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 6.dp.toPx()))
+            drawLine(c.border, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+            drawLine(
+                c.border.copy(alpha = 0.7f), Offset(0f, 0f), Offset(size.width, 0f),
+                strokeWidth = 1.dp.toPx(), pathEffect = dash
+            )
+            drawLine(
+                c.border.copy(alpha = 0.5f), Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f),
+                strokeWidth = 1.dp.toPx(), pathEffect = dash
+=======
+
+/** One bar. [value] is a non-negative amount in minor units (or any consistent unit). */
+data class BarDatum(val label: String, val value: Long)
+
+/**
+ * Vertical bar chart drawn on a Canvas in the app palette. Only real values are drawn; a zero value is a short
+ * baseline tick, never an invented bar. The first, middle and last labels sit under the chart so they stay
+ * readable on small screens; [maxLabel] names the top of the scale. The whole chart has one text description for
+ * screen readers.
+ */
+@Composable
+fun TrendBarChart(
+    data: List<BarDatum>,
+    barColor: Color,
+    maxLabel: String,
+    description: String,
+    modifier: Modifier = Modifier
+) {
+    val c = HisabTheme.colors
+    val max = (data.maxOfOrNull { it.value } ?: 0L).coerceAtLeast(1L)
+    Column(modifier.fillMaxWidth().semantics { contentDescription = description }) {
+        Text(maxLabel.isolateLtr(), style = HisabText.metadata, color = c.textSecondary, maxLines = 1)
+        Canvas(Modifier.fillMaxWidth().height(140.dp).padding(top = 6.dp)) {
+            val n = data.size.coerceAtLeast(1)
+            val gap = if (n > 40) 1.dp.toPx() else 3.dp.toPx()
+            val barWidth = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1f)
+            val corner = CornerRadius(minOf(barWidth / 2f, 6.dp.toPx()))
+            // Baseline and a faint mid guide.
+            drawLine(c.border, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+            drawLine(
+                c.border.copy(alpha = 0.5f), Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f),
+                strokeWidth = 0.5.dp.toPx()
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
             )
             data.forEachIndexed { i, d ->
                 val x = i * (barWidth + gap)

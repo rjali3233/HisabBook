@@ -440,6 +440,7 @@ Same environment limits as before: no Kotlin compiler, Gradle or Android SDK, no
 | Icons | 51 now (added Minus, Undo[auto-mirrored]); unused: Analytics, DatePicker, Forward, More | Rendered, unbuilt |
 
 **Still NOT redesigned:** Home dashboard layout, Payments form, Expenses, Reports (charts/cards), product form / detail, customer profile header, dialogs and app bar refactor, date picker styling. Nothing has been checked at small screens, large font scale, or in Urdu RTL on a device.
+<<<<<<< HEAD
 
 ### Stage 13, batch 3 (remaining screens redesigned) — static checks only (`python3 tools/static_check.py`: PASS). NOT COMPILED, NOT RUN, no screenshots.
 
@@ -456,3 +457,24 @@ Same environment limits as before: no Kotlin compiler, Gradle or Android SDK, no
 | Customer profile | Hero card (avatar, name, phone, balance, status, Receive payment / New udhaar), stat tiles, grouped action card | Written, unbuilt |
 
 **Still open:** products list has no live stock quantity (list query has no stock levels); Units settings and payment method (no data support); Nastaliq font file; device checks (RTL, dark/light, small screens, font scale); section 13 functional checks. `ReportsScreen.CashCreditCard` is now unused (kept, harmless).
+=======
+<<<<<<< HEAD
+
+### Stage 13, batch 3 (remaining screens redesigned) — static checks only (`python3 tools/static_check.py`: PASS). NOT COMPILED, NOT RUN, no screenshots.
+
+| Screen / component | Change | State |
+|---|---|---|
+| `HisabDialog`, `DialogBody`, `DialogTextButton`, `DestructiveActionButton` (new, `components/Dialogs.kt`, `Buttons.kt`) | One dialog style: rounded card, icon badge, scrollable body, pill buttons; destructive actions red. ConfirmationDialog (new `destructive` flag), ReasonDialog, historical-confirm, time picker, date-correction, adjustment, category, CSV, document save/footer and customer-picker dialogs all use it | Written, unbuilt |
+| Date pickers | Full palette (`hisabDatePickerColors`), rounded dialog shape, bold 48dp buttons | Written, unbuilt |
+| Shared: `ScreenHeader`, `CardTitle`, `StatTile`, `FormSectionLabel`; `SectionHeader` now has an accent bar | New reusable pieces | Written, unbuilt |
+| Home | Quick actions first as 3x2 icon tiles (Expenses added), full-width Today's sales card, stock alerts as chips | Written, unbuilt |
+| Payments form | Customer header with status chip, Required/Optional groups, live "after payment" card, sticky save bar | Written, unbuilt |
+| Expenses | Summary hero, grouped form, recent categories as chips, icon cards, Void as visible action | Written, unbuilt |
+| Reports | Header with period, hero sales card with cash/credit bar and stat tiles (replaces the separate cash-vs-credit chart), titled chart cards, dashed chart guides, export moved to the end | Written, unbuilt |
+| Product form / detail | Grouped sections, stock card, bottom action bar; hero card, detail rows, bottom actions | Written, unbuilt |
+| Customer profile | Hero card (avatar, name, phone, balance, status, Receive payment / New udhaar), stat tiles, grouped action card | Written, unbuilt |
+
+**Still open:** products list has no live stock quantity (list query has no stock levels); Units settings and payment method (no data support); Nastaliq font file; device checks (RTL, dark/light, small screens, font scale); section 13 functional checks. `ReportsScreen.CashCreditCard` is now unused (kept, harmless).
+=======
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git

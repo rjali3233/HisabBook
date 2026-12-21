@@ -65,6 +65,14 @@ fun CardActionButton(
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+<<<<<<< HEAD
         Text(label, style = HisabText.supporting.copy(fontWeight = FontWeight.Medium), color = tint, maxLines = 2, overflow = TextOverflow.Ellipsis)
+=======
+<<<<<<< HEAD
+        Text(label, style = HisabText.supporting.copy(fontWeight = FontWeight.Medium), color = tint, maxLines = 2, overflow = TextOverflow.Ellipsis)
+=======
+        Text(label, style = HisabText.supporting.copy(fontWeight = FontWeight.Medium), color = tint, maxLines = 1)
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
     }
 }

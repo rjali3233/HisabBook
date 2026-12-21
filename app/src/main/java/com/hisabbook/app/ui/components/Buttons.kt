@@ -104,6 +104,7 @@ fun SecondaryActionButton(
         }
     }
 }
+<<<<<<< HEAD
 
 /** Destructive action (delete, reverse, void): red-tinted outline so it is never mistaken for the brand call-to-action. */
 @Composable
@@ -138,3 +139,42 @@ fun DestructiveActionButton(
         }
     }
 }
+=======
+<<<<<<< HEAD
+
+/** Destructive action (delete, reverse, void): red-tinted outline so it is never mistaken for the brand call-to-action. */
+@Composable
+fun DestructiveActionButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null
+) {
+    val c = HisabTheme.colors
+    val shape = RoundedCornerShape(HisabRadius.input)
+    val tint = if (enabled) c.danger else c.textSecondary
+    Box(
+        modifier = modifier
+            .heightIn(min = HisabSizes.minTouchTarget + 4.dp)
+            .clip(shape)
+            .background(tint.copy(alpha = 0.14f))
+            .border(1.dp, tint.copy(alpha = 0.55f), shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+            Text(
+                text,
+                style = HisabText.body.copy(fontWeight = FontWeight.SemiBold),
+                color = tint,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+=======
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git

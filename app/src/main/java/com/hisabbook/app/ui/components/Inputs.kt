@@ -202,6 +202,7 @@ fun SegmentedControl(
         }
     }
 }
+<<<<<<< HEAD
 
 /** Small orange caption above a group of form fields ("Required", "Optional", "Payment details"). */
 @Composable
@@ -213,3 +214,19 @@ fun FormSectionLabel(text: String, modifier: Modifier = Modifier) {
         modifier = modifier.padding(start = 4.dp)
     )
 }
+=======
+<<<<<<< HEAD
+
+/** Small orange caption above a group of form fields ("Required", "Optional", "Payment details"). */
+@Composable
+fun FormSectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        style = HisabText.supporting.copy(fontWeight = FontWeight.SemiBold),
+        color = HisabTheme.colors.highlight,
+        modifier = modifier.padding(start = 4.dp)
+    )
+}
+=======
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
