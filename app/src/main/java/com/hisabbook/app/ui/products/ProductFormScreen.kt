@@ -45,6 +45,7 @@ import com.hisabbook.app.ui.components.UnitSelector
 import com.hisabbook.app.ui.theme.HisabSizes
 import com.hisabbook.app.ui.theme.HisabText
 import com.hisabbook.app.ui.theme.HisabTheme
+<<<<<<< HEAD
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -234,6 +235,186 @@ fun ProductFormScreen(
         ) {
             SecondaryActionButton(stringResource(R.string.cancel), onDone, Modifier.weight(1f), enabled = !s.saving)
             PrimaryActionButton(stringResource(R.string.save), viewModel::save, Modifier.weight(1f), enabled = !s.saving, icon = HisabIcons.Check)
+=======
+
+@Composable
+fun ProductFormScreen(
+    onDone: () -> Unit,
+    viewModel: ProductFormViewModel = hiltViewModel()
+) {
+    val s by viewModel.state.collectAsStateWithLifecycle()
+    val units by viewModel.units.collectAsStateWithLifecycle()
+    val categories by viewModel.categories.collectAsStateWithLifecycle()
+    val currency by viewModel.currency.collectAsStateWithLifecycle()
+    val c = HisabTheme.colors
+
+    LaunchedEffect(s.saved) { if (s.saved) onDone() }
+
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) viewModel.onImagePicked(uri)
+    }
+
+    Column(Modifier.fillMaxSize().background(c.background).imePadding()) {
+        ScreenTopBar(
+            title = stringResource(if (s.isEdit) R.string.edit_product else R.string.add_product),
+            onBack = onDone
+        )
+        if (s.loading) {
+            LoadingState()
+            return@Column
+        }
+        val unit = units.firstOrNull { it.id == s.unitId }
+        val unitSymbol = unit?.symbol ?: ""
+
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ProductImage(imageName = s.imageName, fallbackText = s.name, size = 72.dp)
+                Spacer(Modifier.width(16.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SecondaryActionButton(
+                        text = stringResource(if (s.imageName == null) R.string.add_photo else R.string.change_photo),
+                        onClick = {
+                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        }
+                    )
+                    if (s.imageName != null) {
+                        SecondaryActionButton(stringResource(R.string.remove_photo), viewModel::onImageRemoved)
+                    }
+                }
+            }
+            if (s.imageError) {
+                Text(
+                    stringResource(R.string.image_error),
+                    style = HisabText.supporting,
+                    color = c.danger,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+
+            PremiumTextField(
+                value = s.name,
+                onValueChange = viewModel::onName,
+                label = stringResource(R.string.product_name),
+                errorText = if (s.nameError) stringResource(R.string.product_name_error) else null
+            )
+            Spacer(Modifier.height(12.dp))
+            CategorySelector(
+                label = stringResource(R.string.product_category),
+                selectedId = s.categoryId,
+                categories = categories,
+                onSelect = viewModel::onCategory,
+                onCreate = viewModel::createCategory
+            )
+            Spacer(Modifier.height(12.dp))
+            UnitSelector(
+                label = stringResource(R.string.product_unit),
+                selected = unit,
+                units = units,
+                onSelect = viewModel::onUnit,
+                onCreateCustom = viewModel::createCustomUnit,
+                errorText = if (s.unitError) stringResource(R.string.unit_required) else null
+            )
+            Spacer(Modifier.height(12.dp))
+            MoneyInput(
+                value = s.selling,
+                onValueChange = viewModel::onSelling,
+                label = stringResource(R.string.selling_price),
+                currencySymbol = currency.symbol,
+                hint = if (unit != null) stringResource(R.string.price_per_unit, unitSymbol) else null,
+                errorText = if (s.sellingError) stringResource(R.string.selling_price_error) else null
+            )
+            Spacer(Modifier.height(12.dp))
+            MoneyInput(
+                value = s.purchase,
+                onValueChange = viewModel::onPurchase,
+                label = stringResource(R.string.purchase_price),
+                currencySymbol = currency.symbol,
+                hint = stringResource(R.string.purchase_price_hint),
+                errorText = if (s.purchaseError) stringResource(R.string.amount_error) else null
+            )
+            if (s.isEdit) {
+                Text(
+                    stringResource(R.string.price_change_note),
+                    style = HisabText.metadata,
+                    color = c.textSecondary,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                if (s.originalUnitId != null && s.unitId != s.originalUnitId) {
+                    Text(
+                        stringResource(R.string.unit_change_note),
+                        style = HisabText.metadata,
+                        color = c.warning,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = HisabSizes.minTouchTarget)
+                    .toggleable(value = s.trackStock, role = Role.Switch, onValueChange = viewModel::onTrackStock),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(R.string.track_stock),
+                    style = HisabText.body,
+                    color = c.textPrimary,
+                    modifier = Modifier.weight(1f)
+                )
+                Switch(
+                    checked = s.trackStock,
+                    onCheckedChange = null,
+                    colors = SwitchDefaults.colors(
+                        checkedTrackColor = c.accent,
+                        checkedThumbColor = c.onAccent,
+                        uncheckedTrackColor = c.elevated,
+                        uncheckedThumbColor = c.textSecondary,
+                        uncheckedBorderColor = c.border
+                    )
+                )
+            }
+            if (s.trackStock) {
+                Spacer(Modifier.height(8.dp))
+                PremiumTextField(
+                    value = s.minStock,
+                    onValueChange = viewModel::onMinStock,
+                    label = stringResource(R.string.min_stock),
+                    keyboardType = KeyboardType.Decimal,
+                    forceLtr = true,
+                    hint = if (unit != null) stringResource(R.string.min_stock_hint, unitSymbol) else null,
+                    errorText = if (s.minStockError) stringResource(R.string.min_stock_error) else null
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            PremiumTextField(
+                value = s.barcode,
+                onValueChange = viewModel::onBarcode,
+                label = stringResource(R.string.barcode),
+                forceLtr = true,
+                errorText = if (s.barcodeDuplicate) stringResource(R.string.barcode_duplicate) else null
+            )
+            if (s.saveError) {
+                Text(
+                    stringResource(R.string.save_product_error),
+                    style = HisabText.supporting,
+                    color = c.danger,
+                    modifier = Modifier.padding(top = 12.dp)
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            SecondaryActionButton(stringResource(R.string.cancel), onDone, Modifier.weight(1f), enabled = !s.saving)
+            PrimaryActionButton(stringResource(R.string.save), viewModel::save, Modifier.weight(1f), enabled = !s.saving)
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
         }
     }
 }

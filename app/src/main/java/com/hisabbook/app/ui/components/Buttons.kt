@@ -104,6 +104,7 @@ fun SecondaryActionButton(
         }
     }
 }
+<<<<<<< HEAD
 
 /** Destructive action (delete, reverse, void): red-tinted outline so it is never mistaken for the brand call-to-action. */
 @Composable
@@ -138,3 +139,5 @@ fun DestructiveActionButton(
         }
     }
 }
+=======
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git

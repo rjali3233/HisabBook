@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 import com.hisabbook.app.ui.icons.HisabIcons
 import com.hisabbook.app.ui.theme.HisabRadius
 import com.hisabbook.app.ui.theme.HisabText
@@ -105,4 +106,83 @@ fun ConfirmationDialog(
         icon = if (destructive) HisabIcons.Warning else null,
         destructive = destructive
     ) { DialogBody(body) }
+=======
+import com.hisabbook.app.ui.theme.HisabRadius
+import com.hisabbook.app.ui.theme.HisabText
+import com.hisabbook.app.ui.theme.HisabTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+
+@Composable
+fun EmptyState(
+    title: String,
+    body: String,
+    modifier: Modifier = Modifier,
+    actionText: String? = null,
+    onAction: (() -> Unit)? = null,
+    icon: ImageVector? = null
+) {
+    val c = HisabTheme.colors
+    Column(
+        modifier = modifier.fillMaxSize().padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        if (icon != null) {
+            Box(
+                Modifier
+                    .padding(bottom = 20.dp)
+                    .size(84.dp)
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(listOf(c.accent.copy(alpha = 0.28f), c.accent.copy(alpha = 0.08f))))
+                    .border(1.dp, c.accent.copy(alpha = 0.30f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = c.highlight, modifier = Modifier.size(36.dp))
+            }
+        }
+        Text(title, style = HisabText.sectionHeading, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text(
+            body,
+            style = HisabText.body,
+            color = c.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        if (actionText != null && onAction != null) {
+            PrimaryActionButton(
+                text = actionText,
+                onClick = onAction,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun LoadingState(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(color = HisabTheme.colors.accent)
+    }
+}
+
+@Composable
+fun ConfirmationDialog(
+    title: String,
+    body: String,
+    confirmText: String,
+    dismissText: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val c = HisabTheme.colors
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = c.elevated,
+        shape = RoundedCornerShape(HisabRadius.card),
+        title = { Text(title, style = HisabText.sectionHeading, color = c.textPrimary) },
+        text = { Text(body, style = HisabText.body, color = c.textSecondary) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(confirmText, color = c.accent) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(dismissText, color = c.textSecondary) } }
+    )
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
 }

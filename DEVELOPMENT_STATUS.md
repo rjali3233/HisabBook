@@ -440,6 +440,7 @@ Same environment limits as before: no Kotlin compiler, Gradle or Android SDK, no
 | Icons | 51 now (added Minus, Undo[auto-mirrored]); unused: Analytics, DatePicker, Forward, More | Rendered, unbuilt |
 
 **Still NOT redesigned:** Home dashboard layout, Payments form, Expenses, Reports (charts/cards), product form / detail, customer profile header, dialogs and app bar refactor, date picker styling. Nothing has been checked at small screens, large font scale, or in Urdu RTL on a device.
+<<<<<<< HEAD
 
 ### Stage 13, batch 3 (remaining screens redesigned) — static checks only (`python3 tools/static_check.py`: PASS). NOT COMPILED, NOT RUN, no screenshots.
 
@@ -456,3 +457,5 @@ Same environment limits as before: no Kotlin compiler, Gradle or Android SDK, no
 | Customer profile | Hero card (avatar, name, phone, balance, status, Receive payment / New udhaar), stat tiles, grouped action card | Written, unbuilt |
 
 **Still open:** products list has no live stock quantity (list query has no stock levels); Units settings and payment method (no data support); Nastaliq font file; device checks (RTL, dark/light, small screens, font scale); section 13 functional checks. `ReportsScreen.CashCreditCard` is now unused (kept, harmless).
+=======
+>>>>>>> branch 'main' of https://github.com/rjali3233/HisabBook.git
